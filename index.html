@@ -33,6 +33,54 @@ footer{text-align:center;padding:55px 20px 95px;color:#e8d5c0;line-height:1.9}fo
 .float{position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff;text-decoration:none;font-family:Arial;font-weight:800;padding:15px 19px;border-radius:999px;box-shadow:0 10px 30px #0006;z-index:5;animation:pulse 2.2s infinite}
 .reveal{opacity:0;transform:translateY(30px);transition:.85s ease}.reveal.on{opacity:1;transform:none}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:18px;gap:36px}.grid,.gallery,.row{grid-template-columns:1fr}header a{display:none}section{padding:56px 20px}.frame{transform:none}}
+
+/* ===== Redesign ousado: presenca, movimento e brilho (camada visual) ===== */
+::selection{background:#c99a5b;color:#241a14}
+body{background:radial-gradient(900px 520px at 88% -6%,rgba(201,154,91,.10),transparent 62%),radial-gradient(760px 560px at -12% 34%,rgba(201,154,91,.10),transparent 60%),#241a14}
+header{position:sticky;top:0;z-index:20;background:rgba(36,26,20,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #5f4630}
+.logo{font-size:24px;font-weight:700}
+:focus-visible{outline:2px solid #c99a5b;outline-offset:3px}
+.hero:after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(201,154,91,.16),transparent 65%);left:-170px;bottom:-230px;z-index:-1;animation:drift 10s ease-in-out infinite alternate-reverse}
+.hero .eyebrow{animation:rise .7s ease .05s both}
+h1{font-size:clamp(60px,10vw,132px);font-weight:700;animation-delay:.15s}
+.hero p{animation:rise .85s ease .35s both}
+.hero .btn{animation:rise .85s ease .5s both,pulse 2.2s ease 1.5s infinite}
+.frame{overflow:hidden;animation:rise2 .9s ease .25s both,float 6s ease-in-out 1.25s infinite}
+@keyframes rise2{from{opacity:0;transform:translateY(30px) rotate(3.6deg)}to{opacity:1;transform:rotate(1.4deg)}}
+.frame img{animation:zoom 16s ease-in-out infinite alternate;will-change:transform}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+.btn{background:linear-gradient(135deg,#e6bc7d,#c99a5b 55%,#a87c3f);box-shadow:0 14px 34px rgba(201,154,91,.35);transition:transform .3s ease,box-shadow .3s ease}
+.btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 22px 46px rgba(201,154,91,.35)}
+.btn:active{transform:scale(.97)}
+section{position:relative}
+section:before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:100vw;height:1px;background:linear-gradient(90deg,transparent,#c99a5b59,transparent)}
+.eyebrow{display:flex;align-items:center;gap:12px}
+.eyebrow:before{content:"";width:38px;height:2px;border-radius:2px;background:#c99a5b;flex:none}
+h2{font-size:clamp(44px,7vw,80px);font-weight:700;position:relative;padding-bottom:16px}
+h2:after{content:"";position:absolute;left:2px;bottom:0;width:78px;height:5px;border-radius:99px;background:linear-gradient(90deg,#c99a5b,transparent)}
+.lead{font-size:18px}
+.rv{opacity:0;transform:translateY(38px) scale(.97);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+.card{position:relative}
+.card img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.card:hover{transform:translateY(-9px);border-color:#c99a5b;box-shadow:0 26px 50px #0009,0 12px 34px rgba(201,154,91,.35)}
+.card:hover img{transform:scale(1.07)}
+.card,.mini,.gallery figure{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s ease,border-color .5s ease,opacity .8s ease}
+.card:after,.gallery figure:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.13) 48%,transparent 64%);transform:translateX(-130%);transition:transform .9s ease;pointer-events:none;z-index:2}
+.card:hover:after,.gallery figure:hover:after{transform:translateX(130%)}
+.mini{background:#35261b;border:1px solid #5f4630;border-top:3px solid #c99a5b;border-radius:20px;padding:24px 20px}
+.mini:hover{transform:translateY(-7px);box-shadow:0 20px 40px #0008,0 10px 26px rgba(201,154,91,.35)}
+.gallery figure{position:relative;overflow:hidden;border-radius:24px}
+.gallery figure img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.gallery figure:hover img{transform:scale(1.06)}
+.book{box-shadow:0 30px 70px #0007}
+button{transition:transform .3s ease,box-shadow .3s ease;box-shadow:0 12px 28px #0006}
+button:hover{transform:translateY(-2px)}
+button:active{transform:scale(.98)}
+.float{animation:wpulse 2.4s ease-out infinite;transition:transform .3s ease}
+.float:hover{transform:scale(1.06)}
+@keyframes wpulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.45)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}.reveal,.rv{opacity:1!important;transform:none!important}}
 </style></head><body>
 <header><div class="logo">Juliane <span>Torres</span></div><a href="#agendar">Agendar</a></header><main>
 <div class="hero"><div><div class="eyebrow">Nail designer · Centro, Araruama – RJ</div><h1>Juliane<em>Torres</em></h1><p>Especialista em unhas de alto padrão, com mais de 3.000 atendimentos realizados no Centro de Araruama: naturalidade, elegância e autoestima em cada detalhe.</p><a class="btn" href="#agendar">Quero agendar</a></div>
@@ -55,4 +103,9 @@ document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
 const s=document.getElementById('servico').value,d=document.getElementById('data').value,h=document.getElementById('hora').value,n=document.getElementById('nome').value;
 const msg=encodeURIComponent('Olá, Juliane! Sou '+n+'. Quero agendar: '+s+' no dia '+d.split('-').reverse().join('/')+' às '+h+'.');
 window.open('https://wa.me/5522988774967?text='+msg,'_blank');});
-</script></body></html>
+</script>
+<script>
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target;el.classList.add('on');setTimeout(()=>{el.style.transitionDelay='0s'},950);io2.unobserve(el)}}),{threshold:.12});
+document.querySelectorAll('.grid,.textcards,.gallery').forEach(p=>{Array.prototype.forEach.call(p.children,(el,i)=>{el.classList.add('rv');el.style.transitionDelay=(i*0.12)+'s';io2.observe(el)})});
+</script>
+</body></html>
